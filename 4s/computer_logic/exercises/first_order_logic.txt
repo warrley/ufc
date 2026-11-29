@@ -1,0 +1,152 @@
+# |- Ax (P(x) | Q(x))
+1. Ax P(x) | Ax Q(x)			pre
+2. { a
+3.   { ~(P(a) | Q(a))			hip
+4.     { Ax P(x)			hip
+5.	 P(a)				Ae 4
+6.       P(a) | Q(a)			|i 5
+7.	 @				~e 3,6
+       } 
+8.     { Ax Q(x)			hip
+9.	 Q(a)				Ae 8
+10.       P(a) | Q(a)			|i 9
+11.	 @				~e 3,10
+       }
+12.    @				|e 1, 4-7, 8-11
+     }
+13.  P(a) | Q(a)			raa 3-12
+   }
+14.Ax(P(x) | Q(x))			Ai 2-13
+
+
+
+# |- Ey Q(y) -> Ax F(x)
+1. AxAy(Q(y) -> F(x))			pre
+2. { Ey Q(y)				hip
+3.   { a
+4.     { b Q(b)				hip
+5.	 Ay (Q(y) -> F(a)) 		Ae 1
+6.	 Q(b) -> F(a)			Ae 5
+7.	 F(a)				->e 6,4
+       }
+8.     F(a)				Ee 2, 4-7
+     }
+9.  Ax F(x)   				Ai 3-8
+   }
+10.Ey Q(y) -> Ax F(x)			->i 2-9
+
+
+
+# |- Ax P(x) | Ex Q(x)			
+1. Ax (P(x) | Q(x))			pre
+2. { ~(Ax P(x) | Ex Q(x))		hip
+3.   { a
+4.     { ~P(a)				hip
+5.	 P(a) | Q(a)			Ae 1	
+6.	 { P(a)				hip
+7.	   @				~e 4, 6
+	 }
+8.	 { Q(a)				hip
+9.         Ex Q(x)			Ei 8
+10.        Ax P(x) | Ex Q(x)		|i 9
+11.        @				~e 2, 10
+         }
+12.      @				|e 5, 6-7, 8-11
+       }
+13.    P(a)				raa 4-12
+     } 
+14.  Ax P(x)  				Ai 3-13
+15.  Ax P(x) | Ex Q(x)		 	|i 14
+16.  @					~e 2, 15
+   }
+17.Ax P(x) | Ex Q(x)			raa 2-16
+
+
+
+# |- (Ex(P(x) -> S))
+1.  (AxP(x)) -> S          pre
+2.  { ~(Ex(P(x) -> S))     hip
+3.    { P(a)               hip
+4.      { b
+5.        { ~P(b)          hip
+6.          { P(b)         hip
+7.            @            ~e 5,6
+8.            S            @e 7
+            }
+9.          P(b) -> S      ->i 6-8
+10.         Ex(P(x) -> S)  Ei 9
+11.         @              ~e 2,10
+          }
+12.       P(b)             raa 5-11
+        }
+13.     AxP(x)             Ai 4-12
+14.     S                  ->e 1,13
+      }
+15.   P(a) -> S            ->i 3-14
+16.   Ex(P(x) -> S)        Ei 15
+17.   @                    ~e 2,16
+    }
+18. Ex(P(x) -> S)          raa 2-17
+
+
+# |- EyAx(P(x) | (Q(y))
+1. AxEy(P(x) | Q(y))			pre
+2. { ~(EyAx(P(x) | Q(y)))		hip
+3.   { a
+4.     { ~P(a)                		hip
+5.       Ey(P(a) | Q(y))      		Ae 1
+6.       { c P(a) | Q(c)      		hip
+7.         { P(a)			hip
+8.           @                		~e 4,7
+           }
+9.         { Q(c)             		hip
+10.          { e
+11.            P(e) | Q(c)    		|i 9
+             }
+12.          Ax(P(x) | Q(c))  		Ai 10-11
+13.          EyAx(P(x) | Q(y))		Ei 12
+14.          @		      		~e 2,13
+           }
+15.        @                  		|e 6, 7-8, 9-14
+         }
+16.      @                    		Ee 5, 6-15
+       }
+17.    P(a)                   		raa 4-16
+18.    P(a) | Q(b)            		|i 17
+     }
+19. Ax(P(x) | Q(b))           		Ai 3-18
+20. EyAx(P(x) | Q(y))        		Ei 19
+21. @                         		~e 2,20
+   }
+22.EyAx(P(x) | Q(y))			raa 2-21
+
+
+
+
+# ∃y(∀xP(x) ∨Q(y)) ⊢ ∃y∀x(P(x)∨Q(y))
+1. Ey(AxP(x) | Q(y))                pre
+2. { ~(EyAx(P(x) | Q(y)))           hip
+3.   { a
+4.      { c AxP(x) | Q(c)           hip
+5.        { AxP(x)                  hip
+6.          P(a)                    Ae 5
+          }
+7.        { Q(c)                    hip
+8.          { d 
+9.            P(d) | Q(c)           |i 7
+            }
+10.         Ax(P(x) | Q(c))         Ai 8-9
+            EyAx(P(x) | Q(y))       Ei 10
+11.         @                       ~e 
+12.         P(a)                    @e
+          }
+13.       P(a)                      |e 4, 5-6, 7-12
+       }
+14.    P(a)                         Ee 1, 4-13
+15.    P(a) | Q(b)                  |i 14
+     }     
+16.  Ax(P(x) | Q(b))                Ai 3-15
+17.  EyAx(P(x) | Q(y))              Ei 16
+18.  @                              ~e 2,17
+   }
+19.EyAx(P(x) | Q(y))                raa 2-18
